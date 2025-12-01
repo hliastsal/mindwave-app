@@ -1,0 +1,856 @@
+# Quick Start - Βάλε την εφαρμογή Live σε 10 λεπτά
+
+## Βήμα 1: Download & Setup (2 λεπτά)
+
+1. Στο v0, κλικ "Download ZIP"
+2. Αποσυμπίεσε το ZIP
+3. Ανοιξε terminal:
+
+\`\`\`bash
+cd mindwave-app
+npm install
+\`\`\`
+
+## Βήμα 2: Deploy στο Vercel (5 λεπτά)
+
+### A. Push στο GitHub
+
+\`\`\`bash
+git init
+git add .
+git commit -m "Initial commit"
+
+# Δημιούργησε repo στο github.com, μετά:
+git remote add origin https://github.com/YOUR_USERNAME/mindwave.git
+git branch -M main  
+git push -u origin main
+\`\`\`
+
+### B. Deploy
+
+1. Πήγαινε στο [vercel.com](https://vercel.com)
+2. Κλικ "New Project"
+3. Import το repository
+4. Πρόσθεσε Environment Variables:
+   \`\`\`
+   OPENAI_API_KEY=your_key_here
+   STRIPE_SECRET_KEY=your_stripe_key_here
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_pk_here
+   \`\`\`
+5. Κλικ "Deploy"
+
+**LIVE στο:** `https://mindwave-xxx.vercel.app`
+
+## Βήμα 3: Stripe Webhook (3 λεπτά)
+
+1. Στο [Stripe Dashboard](https://dashboard.stripe.com/webhooks)
+2. Add endpoint: `https://your-app.vercel.app/api/stripe-webhook`
+3. Events: `checkout.session.completed`, `customer.subscription.*`
+4. Copy webhook secret
+5. Στο Vercel > Settings > Add `STRIPE_WEBHOOK_SECRET`
+6. Redeploy
+
+**ΤΕΛΟΣ! Η εφαρμογή σου λειτουργεί!**
+
+## Test την εφαρμογή
+
+Άνοιξε: `https://your-app.vercel.app`
+
+- Test το AI chat
+- Test Premium checkout
+- Test PWA: Add to Home Screen
+
+## Επόμενα βήματα
+
+- Φτιάξε icons (512x512, 192x192)
+- Τράβηξε screenshots
+- Upload στο Play Store με [PWABuilder](https://pwabuilder.com)
+
+**Done!**
+
+# MINDWAVE - AI Ψυχολόγος & Wellness App
+
+Πλήρης εφαρμογή ψυχικής υποστήριξης με AI chat, meditation, mood tracking και gamification.
+
+## Features
+
+- **AI Ψυχολόγος**: Εμπαθητικό AI chat με GPT-5.1
+- **Mood Tracking**: Καταγραφή διάθεσης και AI analytics
+- **Meditation**: Καθοδηγούμενος διαλογισμός με text-to-speech
+- **Χαλαρωτικοί Ήχοι**: Ambient sounds για χαλάρωση
+- **Παιχνίδια**: Relaxing games χωρίς άγχος
+- **Gamification**: MindPoints, streaks, achievements
+- **Avatar Builder**: Προσωποποίηση avatar με rewards
+- **Premium Subscription**: Stripe payments με €2.99/μήνα
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **AI**: OpenAI GPT-5.1
+- **Payments**: Stripe
+- **Styling**: Tailwind CSS v4
+- **Storage**: localStorage (client-side)
+- **Deployment**: Vercel
+
+## Setup Instructions
+
+### 1. Environment Variables
+
+Δημιούργησε `.env.local` στο root:
+
+\`\`\`env
+# OpenAI API Key
+OPENAI_API_KEY=sk-...
+
+# Stripe Keys (Test Mode)
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+
+# Stripe Webhook (Production only)
+STRIPE_WEBHOOK_SECRET=whsec_...
+\`\`\`
+
+### 2. Install Dependencies
+
+\`\`\`bash
+npm install
+# or
+pnpm install
+\`\`\`
+
+### 3. Run Development Server
+
+\`\`\`bash
+npm run dev
+# or
+pnpm dev
+\`\`\`
+
+Άνοιξε [http://localhost:3000](http://localhost:3000) στο browser.
+
+### 4. Stripe Setup
+
+Διάβασε το `STRIPE_SETUP.md` για λεπτομερείς οδηγίες setup του Stripe.
+
+### 5. Production Deployment
+
+#### Vercel (Recommended)
+
+1. Push το repo στο GitHub
+2. Συνδέσου στο [vercel.com](https://vercel.com)
+3. Import το GitHub repo
+4. Πρόσθεσε τα environment variables
+5. Deploy
+
+#### Build Locally
+
+\`\`\`bash
+npm run build
+npm run start
+\`\`\`
+
+## App Store / Play Store Deployment
+
+### iOS (App Store)
+
+1. Χρησιμοποίησε το [Capacitor](https://capacitorjs.com/) για native iOS build
+2. Ή χρησιμοποίησε PWA με Safari Add to Home Screen
+
+### Android (Play Store)
+
+1. Χρησιμοποίησε το [Capacitor](https://capacitorjs.com/) για native Android build
+2. Ή χρησιμοποίησε PWA με Chrome Add to Home Screen
+
+## Assets που χρειάζονται
+
+Πρέπει να δημιουργήσεις τα παρακάτω icons:
+
+- `/public/icon-192x192.png` - 192x192px
+- `/public/icon-512x512.png` - 512x512px
+- `/public/apple-icon.png` - 180x180px
+- `/public/icon.svg` - Vector logo
+- `/public/screenshot-mobile.png` - Screenshot για PWA
+
+## Premium Features
+
+Τα premium features που ξεκλειδώνονται με subscription:
+
+- Απεριόριστα AI chats
+- Mood Analytics AI
+- Premium meditation library
+- Ad-free experience
+- Priority support
+- Exclusive community access
+
+## Support
+
+Για support: info@mindwave.app
+
+# Stripe Setup Instructions
+
+## Βήματα για να συνδέσεις το Stripe και να λαμβάνεις πληρωμές:
+
+### 1. Σύνδεση στο Stripe Dashboard
+- Πήγαινε στο [dashboard.stripe.com](https://dashboard.stripe.com)
+- Κάνε login με τον λογαριασμό σου
+
+### 2. Δημιουργία Product
+1. Πήγαινε στο **Products** στο Stripe Dashboard
+2. Κάνε κλικ **"Add Product"**
+3. Συμπλήρωσε:
+   - **Name**: MindWave Premium
+   - **Description**: Ξεκλείδωσε όλα τα premium features
+   - **Pricing**: Recurring
+   - **Price**: €2.99
+   - **Billing period**: Monthly
+4. Κάνε κλικ **"Save Product"**
+5. **ΣΗΜΑΝΤΙΚΟ**: Αντίγραψε το **Price ID** (ξεκινάει με `price_...`)
+
+### 3. Ενημέρωση του Product ID στην εφαρμογή
+1. Άνοιξε το αρχείο `lib/products.ts`
+2. Αντικατέστησε το `id: "mindwave-premium-monthly"` με το Price ID που αντέγραψες
+3. Παράδειγμα: `id: "price_1AbCdEfGhIjKlMnO"`
+
+### 4. Webhook Setup (για production)
+1. Στο Stripe Dashboard, πήγαινε στο **Developers > Webhooks**
+2. Κάνε κλικ **"Add endpoint"**
+3. Βάλε το URL: `https://your-domain.com/api/stripe-webhook`
+4. Επίλεξε τα events:
+   - `checkout.session.completed`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+5. Αντίγραψε το **Webhook Secret** (ξεκινάει με `whsec_...`)
+6. Πρόσθεσέ το στο `.env.local`: `STRIPE_WEBHOOK_SECRET=whsec_...`
+
+### 5. Πώς λαμβάνεις τα χρήματα
+- Όλες οι πληρωμές πάνε απευθείας στον Stripe λογαριασμό σου
+- Μπορείς να δεις τα έσοδα στο **Stripe Dashboard > Payments**
+- Το Stripe κρατάει 2.9% + €0.30 ανά συναλλαγή
+- Τα υπόλοιπα χρήματα είναι δικά σου
+
+### 6. Αυτόματες μεταφορές στην τράπεζα
+1. Πήγαινε στο **Settings > Bank accounts and scheduling**
+2. Πρόσθεσε τον τραπεζικό σου λογαριασμό (IBAN)
+3. Επίλεξε frequency (π.χ. Weekly, Daily)
+4. Το Stripe θα μεταφέρει αυτόματα τα χρήματα στην τράπεζά σου
+
+### 7. Test Mode vs Live Mode
+- **Test Mode**: Για testing, χρησιμοποίησε test cards (π.χ. 4242 4242 4242 4242)
+- **Live Mode**: Όταν είσαι έτοιμος, toggle to Live Mode στο Dashboard
+- Αντικατέστησε τα test keys με live keys στο `.env.local`
+
+## Environment Variables που χρειάζεσαι:
+\`\`\`env
+STRIPE_SECRET_KEY=sk_live_... (ή sk_test_... για testing)
+STRIPE_PUBLISHABLE_KEY=pk_live_... (ή pk_test_... για testing)
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_... (ίδιο με πάνω)
+STRIPE_WEBHOOK_SECRET=whsec_... (μόνο για production)
+\`\`\`
+
+## Support
+Αν έχεις πρόβλημα, επικοινώνησε με το Stripe Support: [support.stripe.com](https://support.stripe.com)
+\`\`\`
+
+```json file="" isHidden
+
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "target": "ES6",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+
+# Πλήρης Οδηγός για App Store & Play Store
+
+## Τι έχεις ήδη έτοιμο ✅
+
+- ✅ Πλήρης Next.js εφαρμογή
+- ✅ AI Chat με OpenAI
+- ✅ Stripe payments integration (€2.99/μήνα)
+- ✅ PWA manifest
+- ✅ Privacy & Terms pages
+- ✅ Mobile-optimized design
+
+## Τι χρειάζεσαι ακόμα
+
+### 1. Icons (ΠΡΕΠΕΙ ΝΑ ΤΑ ΦΤΙΑΞΕΙΣ)
+
+Χρειάζεσαι τα εξής icons με το logo της εφαρμογής:
+
+- `icon-192x192.png` - 192x192 pixels
+- `icon-512x512.png` - 512x512 pixels
+
+**Πώς να τα φτιάξεις:**
+1. Πήγαινε στο [Canva](https://www.canva.com)
+2. Δημιούργησε ένα design 512x512px
+3. Χρησιμοποίησε τα χρώματα: Purple (#9333ea), Cyan, Pink
+4. Φτιάξε ένα minimal logo με τη λέξη "M" ή ένα brain icon
+5. Export σε 512x512 και 192x192
+6. Ανέβασέ τα στο `/public/` folder
+
+### 2. Screenshots (ΠΡΕΠΕΙ ΝΑ ΤΙΣ ΤΡΑΒΗΞΕΙΣ)
+
+Χρειάζεσαι screenshots της εφαρμογής:
+
+**Για iOS:**
+- 3-10 screenshots (1290x2796 pixels για iPhone 15 Pro Max)
+
+**Για Android:**
+- 2-8 screenshots (1080x1920 pixels)
+
+**Τι να δείξεις στα screenshots:**
+1. AI Chat interface
+2. Meditation/Relaxation features
+3. Avatar customization
+4. Dashboard με stats
+5. Premium features
+
+**Πώς να τις τραβήξεις:**
+- Άνοιξε την εφαρμογή στο mobile browser
+- Chrome DevTools > Device Toolbar > iPhone/Android
+- Τράβηξε screenshots (Ctrl+Shift+P > "Capture screenshot")
+
+---
+
+## ΒΗΜΑ 1: Deploy στο Vercel (5 λεπτά)
+
+### 1.1 Κατέβασε την εφαρμογή
+
+Στο v0:
+1. Κλικ τις τρεις τελείες (⋯) στο Version Box
+2. Κλικ "Download ZIP"
+3. Αποσυμπίεσε το ZIP
+
+### 1.2 Push στο GitHub
+
+\`\`\`bash
+cd mindwave-app
+git init
+git add .
+git commit -m "Initial commit"
+
+# Δημιούργησε ένα νέο repository στο github.com
+# Μετά:
+git remote add origin https://github.com/YOUR_USERNAME/mindwave.git
+git branch -M main
+git push -u origin main
+\`\`\`
+
+### 1.3 Deploy στο Vercel
+
+1. Πήγαινε στο [vercel.com](https://vercel.com)
+2. Συνδέσου με GitHub
+3. Κλικ **"New Project"**
+4. Import το `mindwave` repository
+5. **Πρόσθεσε Environment Variables:**
+   - `OPENAI_API_KEY` = (το OpenAI key σου)
+   - `STRIPE_SECRET_KEY` = (το Stripe secret key σου)
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` = (το Stripe publishable key σου)
+6. Κλικ **"Deploy"**
+
+**Περίμενε 2-3 λεπτά...**
+
+Η εφαρμογή σου θα είναι live στο: `https://mindwave-xxx.vercel.app`
+
+### 1.4 Setup Stripe Webhook
+
+1. Copy το production URL από το Vercel
+2. Πήγαινε στο [Stripe Dashboard](https://dashboard.stripe.com/webhooks)
+3. Κλικ **"Add endpoint"**
+4. Βάλε URL: `https://your-app.vercel.app/api/stripe-webhook`
+5. Επίλεξε events:
+   - `checkout.session.completed`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+6. Copy το **Webhook Secret** που θα σου δώσει
+7. Πήγαινε πίσω στο Vercel > Settings > Environment Variables
+8. Πρόσθεσε: `STRIPE_WEBHOOK_SECRET` = (το webhook secret)
+9. Κλικ **"Redeploy"** στο Vercel
+
+**ΤΕΛΟΣ! Η εφαρμογή σου είναι production-ready!**
+
+---
+
+## ΒΗΜΑ 2: Play Store (Android) - ΕΥΚΟΛΟΣ ΤΡΟΠΟΣ
+
+Για Android, θα χρησιμοποιήσουμε το **PWABuilder** που μετατρέπει το PWA σε Android app αυτόματα.
+
+### 2.1 Generate Android App
+
+1. Πήγαινε στο [pwabuilder.com](https://www.pwabuilder.com)
+2. Βάλε το URL: `https://your-app.vercel.app`
+3. Κλικ **"Start"**
+4. Κλικ **"Package for Stores"**
+5. Διάλεξε **"Android"**
+6. Κλικ **"Generate"**
+7. Download το `.aab` file (Android App Bundle)
+
+### 2.2 Upload στο Play Console
+
+1. Πήγαινε στο [Google Play Console](https://play.google.com/console)
+2. Δημιούργησε λογαριασμό (€25 one-time fee)
+3. Κλικ **"Create app"**
+4. Συμπλήρωσε:
+   - **App name:** MINDWAVE - Ψυχική Υποστήριξη
+   - **Language:** Ελληνικά
+   - **App type:** App
+   - **Category:** Health & Fitness
+5. Upload τα icons και screenshots
+6. Upload το `.aab` file
+7. Συμπλήρωσε privacy policy URL: `https://your-app.vercel.app/privacy`
+8. Submit για review
+
+**Χρόνος έγκρισης: 1-7 ημέρες**
+
+---
+
+## ΒΗΜΑ 3: App Store (iOS) - ΠΙΟΔΥΣΚΟΛΟΣ
+
+Για iOS χρειάζεται Mac και Xcode. Υπάρχουν 2 επιλογές:
+
+### Επιλογή A: PWA χωρίς App Store (ΣΥΝΙΣΤΆΤΑΙ ΓΙΑ ΑΡΧΗ)
+
+Η εφαρμογή είναι ήδη PWA. Οι χρήστες μπορούν:
+1. Να ανοίξουν το `https://your-app.vercel.app` στο Safari
+2. Να πατήσουν το Share button
+3. Να διαλέξουν **"Add to Home Screen"**
+4. Να το χρησιμοποιούν σαν κανονική app
+
+**Πλεονεκτήματα:**
+- Δωρεάν (δεν χρειάζεται €99/year για Apple Developer)
+- Instant updates (αλλαγές live αμέσως)
+- Δεν περνάει review process
+- Χωρίς 30% Apple commission
+
+**Μειονεκτήματα:**
+- Δεν εμφανίζεται στο App Store
+- Οι χρήστες πρέπει να βρουν το URL
+
+### Επιλογή B: Native iOS App (ΓΙΑ ΑΡΓΟΤΕΡΑ)
+
+Αν θέλεις να μπει στο App Store:
+
+**Απαιτήσεις:**
+- Mac με Xcode
+- Apple Developer Account (€99/year)
+
+**Διαδικασία:**
+\`\`\`bash
+# Install Capacitor
+npm install @capacitor/core @capacitor/cli @capacitor/ios
+
+# Initialize
+npx cap init mindwave com.yourcompany.mindwave
+
+# Add iOS platform
+npx cap add ios
+
+# Build
+npm run build
+npx cap sync ios
+
+# Open in Xcode
+npx cap open ios
+\`\`\`
+
+Στο Xcode:
+1. Configure signing (χρειάζεσαι Apple Developer account)
+2. Add app icons
+3. Build & Archive
+4. Upload στο App Store Connect
+5. Submit για review
+
+**Χρόνος έγκρισης: 1-7 ημέρες**
+
+---
+
+## Σύνοψη - Τι να κάνεις ΤΩΡΑ
+
+### Άμεσα (Σήμερα):
+
+1. **Φτιάξε icons** (192x192 και 512x512) στο Canva
+2. **Deploy στο Vercel** (5 λεπτά)
+3. **Setup Stripe webhook** (2 λεπτά)
+4. **Τράβηξε screenshots** της εφαρμογής
+
+### Αυτή την εβδομάδα:
+
+5. **Upload στο Play Store** με PWABuilder (1 ώρα)
+6. Περίμενε approval (1-7 ημέρες)
+
+### Αργότερα (Προαιρετικό):
+
+7. **iOS App Store** αν θέλεις (χρειάζεται Mac + €99/year)
+
+---
+
+## Κόστη
+
+- **Vercel:** €0 (free tier)
+- **Play Store:** €25 (one-time fee)
+- **App Store:** €99/year (προαιρετικό)
+- **Stripe fees:** 2.9% + €0.30 per transaction
+- **OpenAI API:** ~€0.01 per chat conversation
+
+---
+
+## Support
+
+Αν χρειαστείς βοήθεια:
+- [Vercel Docs](https://vercel.com/docs)
+- [PWABuilder Docs](https://docs.pwabuilder.com)
+- [Google Play Console Help](https://support.google.com/googleplay/android-developer)
+
+**Η εφαρμογή σου είναι έτοιμη! Ξεκίνα με το Deploy στο Vercel!**
+
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "app/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "iconLibrary": "lucide"
+}
+
+# Οδηγίες Deployment
+
+## Βήμα 1: Ετοιμασία για Production
+
+### 1.1 Έλεγχος Environment Variables
+
+Βεβαιώσου ότι έχεις όλα τα απαραίτητα environment variables:
+
+- ✅ `OPENAI_API_KEY` - OpenAI API key
+- ✅ `STRIPE_SECRET_KEY` - Stripe secret key (live mode)
+- ✅ `STRIPE_PUBLISHABLE_KEY` - Stripe publishable key (live mode)
+- ✅ `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Stripe publishable key (client)
+- ✅ `STRIPE_WEBHOOK_SECRET` - Stripe webhook secret
+
+### 1.2 Stripe Setup
+
+1. Δημιούργησε το product στο Stripe (διάβασε `STRIPE_SETUP.md`)
+2. Αντικατέστησε το Product ID στο `lib/products.ts`
+3. Setup webhooks για production URL
+4. Toggle to **Live Mode** στο Stripe Dashboard
+
+### 1.3 Icons & Images
+
+Δημιούργησε τα εξής icons:
+
+\`\`\`
+/public/
+  ├── icon-192x192.png (192x192px)
+  ├── icon-512x512.png (512x512px)
+  ├── apple-icon.png (180x180px)
+  ├── icon.svg (vector)
+  ├── icon-light-32x32.png (32x32px)
+  ├── icon-dark-32x32.png (32x32px)
+  └── screenshot-mobile.png (390x844px)
+\`\`\`
+
+**Design Tips:**
+- Χρησιμοποίησε τα brand colors: Purple (#9333ea), Cyan, Pink
+- Κάνε το logo minimal και recognizable
+- Screenshots πρέπει να δείχνουν το AI chat feature
+
+## Βήμα 2: Deployment στο Vercel
+
+### 2.1 Push στο GitHub
+
+\`\`\`bash
+git init
+git add .
+git commit -m "Initial commit - MINDWAVE app"
+git remote add origin https://github.com/YOUR_USERNAME/mindwave.git
+git push -u origin main
+\`\`\`
+
+### 2.2 Deploy στο Vercel
+
+1. Πήγαινε στο [vercel.com](https://vercel.com)
+2. Κλικ **"New Project"**
+3. Import το GitHub repository
+4. Πρόσθεσε τα Environment Variables:
+   - `OPENAI_API_KEY`
+   - `STRIPE_SECRET_KEY`
+   - `STRIPE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+5. Κλικ **"Deploy"**
+
+### 2.3 Custom Domain (Optional)
+
+1. Στο Vercel project settings, πήγαινε στο **"Domains"**
+2. Πρόσθεσε το custom domain σου (π.χ. mindwave.app)
+3. Configure DNS records
+
+## Βήμα 3: Stripe Webhook Setup
+
+Μετά το deployment, setup το webhook:
+
+1. Copy το production URL: `https://your-domain.vercel.app`
+2. Στο Stripe Dashboard > Webhooks, πρόσθεσε endpoint:
+   - URL: `https://your-domain.vercel.app/api/stripe-webhook`
+   - Events: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`
+3. Copy το webhook secret
+4. Πρόσθεσέ το στα Vercel environment variables ως `STRIPE_WEBHOOK_SECRET`
+5. Redeploy το project
+
+## Βήμα 4: App Store Deployment (iOS)
+
+### Option A: PWA (Progressive Web App)
+
+Η εφαρμογή είναι PWA-ready. Οι χρήστες μπορούν:
+1. Να ανοίξουν το app στο Safari
+2. Να πατήσουν Share > Add to Home Screen
+3. Να το χρησιμοποιούν σαν native app
+
+**Pros:**
+- Instant updates
+- No App Store review process
+- Χωρίς Apple commission (30%)
+
+**Cons:**
+- Δεν εμφανίζεται στο App Store
+- Περιορισμένο native functionality
+
+### Option B: Native iOS App με Capacitor
+
+\`\`\`bash
+# Install Capacitor
+npm install @capacitor/core @capacitor/cli @capacitor/ios
+
+# Initialize Capacitor
+npx cap init
+
+# Add iOS platform
+npx cap add ios
+
+# Build και sync
+npm run build
+npx cap sync ios
+
+# Open in Xcode
+npx cap open ios
+\`\`\`
+
+Στο Xcode:
+1. Configure signing & capabilities
+2. Set bundle identifier
+3. Add app icons
+4. Build για device
+5. Upload στο App Store Connect
+
+## Βήμα 5: Play Store Deployment (Android)
+
+### Option A: PWA
+
+1. Χρησιμοποίησε [PWABuilder](https://www.pwabuilder.com/)
+2. Βάλε το URL: `https://your-domain.vercel.app`
+3. Generate Android package
+4. Upload στο Play Console
+
+### Option B: Native Android App με Capacitor
+
+\`\`\`bash
+# Add Android platform
+npx cap add android
+
+# Build και sync
+npm run build
+npx cap sync android
+
+# Open in Android Studio
+npx cap open android
+\`\`\`
+
+Στο Android Studio:
+1. Configure signing
+2. Set application ID
+3. Add app icons
+4. Build signed APK/AAB
+5. Upload στο Play Console
+
+## Βήμα 6: Testing πριν το Launch
+
+### Checklist
+
+- [ ] Test όλα τα features σε mobile device
+- [ ] Test payments με Stripe test cards
+- [ ] Test PWA installation
+- [ ] Έλεγχος performance (Lighthouse score > 90)
+- [ ] Test σε διαφορετικά devices/browsers
+- [ ] Privacy policy page (απαραίτητο για stores)
+- [ ] Terms of service page
+
+## Support & Maintenance
+
+### Monitoring
+
+- **Vercel Analytics**: Track usage και performance
+- **Stripe Dashboard**: Monitor payments και subscriptions
+- **Error Tracking**: Setup Sentry ή similar
+
+### Updates
+
+Κάθε push στο `main` branch auto-deploys στο Vercel.
+
+## Launch Checklist
+
+- [ ] Environment variables setup (production)
+- [ ] Stripe Live Mode enabled
+- [ ] Webhook configured
+- [ ] Product ID updated
+- [ ] Icons & screenshots added
+- [ ] Custom domain configured
+- [ ] Privacy policy added
+- [ ] Terms of service added
+- [ ] App Store listing ready
+- [ ] Play Store listing ready
+
+## Κόστη
+
+- **Vercel Hosting**: Free για hobby projects
+- **Stripe**: 2.9% + €0.30 per transaction
+- **OpenAI API**: Pay-as-you-go (~ €0.01 per chat)
+- **App Store**: €99/year
+- **Play Store**: €25 one-time fee
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  images: {
+    unoptimized: true,
+  },
+}
+
+export default nextConfig
+
+{
+  "name": "my-v0-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@radix-ui/react-accordion": "1.2.2",
+    "@radix-ui/react-alert-dialog": "1.1.4",
+    "@radix-ui/react-aspect-ratio": "1.1.1",
+    "@radix-ui/react-avatar": "1.1.2",
+    "@radix-ui/react-checkbox": "1.1.3",
+    "@radix-ui/react-collapsible": "1.1.2",
+    "@radix-ui/react-context-menu": "2.2.4",
+    "@radix-ui/react-dialog": "1.1.4",
+    "@radix-ui/react-dropdown-menu": "2.1.4",
+    "@radix-ui/react-hover-card": "1.1.4",
+    "@radix-ui/react-label": "2.1.1",
+    "@radix-ui/react-menubar": "1.1.4",
+    "@radix-ui/react-navigation-menu": "1.2.3",
+    "@radix-ui/react-popover": "1.1.4",
+    "@radix-ui/react-progress": "1.1.1",
+    "@radix-ui/react-radio-group": "1.2.2",
+    "@radix-ui/react-scroll-area": "1.2.2",
+    "@radix-ui/react-select": "2.1.4",
+    "@radix-ui/react-separator": "1.1.1",
+    "@radix-ui/react-slider": "latest",
+    "@radix-ui/react-slot": "1.1.1",
+    "@radix-ui/react-switch": "1.1.2",
+    "@radix-ui/react-tabs": "1.1.2",
+    "@radix-ui/react-toast": "1.2.4",
+    "@radix-ui/react-toggle": "1.1.1",
+    "@radix-ui/react-toggle-group": "1.1.1",
+    "@radix-ui/react-tooltip": "1.1.6",
+    "@stripe/react-stripe-js": "latest",
+    "@stripe/stripe-js": "latest",
+    "@vercel/analytics": "1.3.1",
+    "ai": "5.0.105",
+    "autoprefixer": "^10.4.20",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "1.0.4",
+    "date-fns": "4.1.0",
+    "embla-carousel-react": "8.5.1",
+    "input-otp": "1.4.1",
+    "lucide-react": "^0.454.0",
+    "next": "16.0.3",
+    "next-themes": "^0.4.6",
+    "openai": "6.9.1",
+    "react": "19.2.0",
+    "react-day-picker": "9.8.0",
+    "react-dom": "19.2.0",
+    "react-hook-form": "^7.60.0",
+    "react-resizable-panels": "^2.1.7",
+    "recharts": "2.15.4",
+    "server-only": "latest",
+    "sonner": "^1.7.4",
+    "stripe": "latest",
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7",
+    "vaul": "^1.1.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.9",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "postcss": "^8.5",
+    "tailwindcss": "^4.1.9",
+    "tw-animate-css": "1.3.3",
+    "typescript": "^5"
+  }
+}
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+/** @type {import('postcss-load-config').Config} */
+const config = {
+  plugins: {
+    '@tailwindcss/postcss': {},
+  },
+}
+
+export default config
